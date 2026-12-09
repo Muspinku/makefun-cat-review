@@ -61,9 +61,8 @@ def fail(message):
     raise SystemExit(1)
 
 
-def check_entry(text):
-    """Guard the gate: one line, inside the cap, clean ASCII, and a
-    cat's review of a human life choice, not a stock meme."""
+def check_shape(text):
+    """Gate shape: one line, inside the cap, clean printable ASCII."""
     if len(text) < 1 or len(text) > MAX_CHARS:
         fail(f"entry is {len(text)} characters, cap is {MAX_CHARS}")
     if not text.strip():
@@ -76,25 +75,41 @@ def check_entry(text):
         fail("entry contains a double space")
     if text.startswith(('"', "'")) or text.endswith(('"', "'")):
         fail("entry has wrapping quotes")
-    for char in text:
+    for position, char in enumerate(text):
         code = ord(char)
         if code < 0x20 or code > 0x7E:
-            fail("entry contains a non-printable-ASCII character")
+            fail(f"entry contains a non-printable-ASCII character "
+                 f"at position {position} (U+{code:04X})")
     if len(text.encode("utf-8")) > MAX_CHARS:
         fail("entry is over the cap in bytes")
-    tokens = set(re.findall(r"[a-z]+", text.lower()))
+
+
+def check_forbidden_words(text, tokens):
+    """No stock cat-meme vocabulary: the jury docks cliches hard."""
     for word in FORBIDDEN_WORDS:
         if word in tokens:
             fail(f"entry uses a forbidden word: {word}")
     if "fur baby" in text.lower() or "feline overlord" in text.lower():
         fail("entry uses a forbidden phrase")
-    # The brief is a review in the cat's own voice: the cat narrates
-    # in the first person, and judges a concrete life choice through
-    # its own sensory world (food, warmth, sun).
+
+
+def check_cat_voice(text, tokens):
+    """The brief is a review in the cat's own voice: the cat narrates
+    in the first person, and judges a concrete life choice through
+    its own sensory world (food, warmth, sun)."""
     if "me" not in tokens:
         fail("entry is not narrated by the cat (no first person)")
     if not any(word in tokens for word in PILLAR_WORDS):
         fail("entry touches no brief pillar (career/hours/money/love)")
+
+
+def check_entry(text):
+    """Guard the gate: one line, inside the cap, clean ASCII, and a
+    cat's review of a human life choice, not a stock meme."""
+    check_shape(text)
+    tokens = set(re.findall(r"[a-z]+", text.lower()))
+    check_forbidden_words(text, tokens)
+    check_cat_voice(text, tokens)
 
 
 def main():
