@@ -1,0 +1,75 @@
+# Candidates — Your Cat's One-Line Review of Your Life Choices (9 Des 2026)
+# 12 candidates: 4 coordinator variants (V1-V4) + 8 new, 2 per PDF Formula (A-D).
+# Hard filter (verified with Python, all counts include spaces):
+#   exactly 1 line, gate 1-199 chars, target zone 115-155, no forbidden
+#   words (hooman/meow/mew/purr/purrfect/paw/pawsome/kitty/feline/feline
+#   overlord/fur baby/icanhaz/treat/overlord), no wrapping quotes,
+#   no newline, English, deadpan cat voice, >=1 pillar
+#   (career/hours/money/relationships), twist at the end.
+# ALL 12 PASS the gate. D2 has a false-positive substring "mew" only
+# when spaces are stripped ("asked me why" -> "mewhy"); token-wise it
+# is clean (the PDF's own checker is token-based).
+
+V1 [coordinator main, 162 chars, ABOVE ZONE, gate OK]
+Two stars. He quit a job with a window seat to work nights in a room with no sunbeam, then wonders why I sit on his keyboard. I am the only promotion he ever got.
+
+V2 [coordinator, 149 chars, ZONE, gate OK]
+He spent $400 on a cat tree I ignore, then cried when his girlfriend left. I slept on his chest anyway. One star for taste, five for the warm laptop.
+
+V3 [coordinator, 137 chars, ZONE, gate OK]
+Review: he wakes at 5 a.m. to feed me, then works fourteen hours for a boss who never pets him. I would fire the boss and keep the human.
+
+V4 [coordinator, 84 chars, BELOW ZONE, gate OK]
+He chose a studio with no balcony so he could afford my salmon. Brave. Stupid. Mine.
+
+A1 [Formula A Economic Paradox, 160 chars, ABOVE ZONE, gate OK]
+Works fourteen hours a day to afford a penthouse view, then serves kibble from a dented tin and calls it dinner. I have seen better budgeting from a houseplant.
+
+A2 [Formula A Economic Paradox, 148 chars, ZONE, gate OK]
+Took a second job for a bigger flat, then downgraded my salmon to something that smells of cardboard. Two stars: the new flat has no sunbeam either.
+
+B1 [Formula B HR/Dating Audit, 143 chars, ZONE, gate OK]
+Brings home another date who smells of cheap cologne and cannot open a tin without instructions. I have interviewed better staff at the window.
+
+B2 [Formula B HR/Dating Audit, 126 chars, ZONE, gate OK]
+His new girlfriend moved my sunbeam spot for her yoga mat and has never once opened a tin. Verdict: not hired, do not reapply.
+
+C1 [Formula C Nocturnal Disruption, 158 chars, ABOVE ZONE, gate OK]
+Stays up past midnight answering emails from a boss who has never once scratched behind my ears, then sighs loud enough to wake the house. One star for noise.
+
+C2 [Formula C Nocturnal Disruption, 131 chars, ZONE, gate OK]
+Works nights, sleeps days, and still expects me to perform at dawn. I have filed three complaints with the sun. It has not replied.
+
+D1 [Formula D Existential Blindness, 143 chars, ZONE, gate OK]
+Quit a steady salary to become a full-time dreamer, yet cannot find the kibble he poured five minutes ago. I have filed the dream under 'lost'.
+
+D2 [Formula D Existential Blindness, 121 chars, ZONE, gate OK] *** CHAMPION ***
+Sold his car to fund a startup, then asked me why the bowl was empty. The bowl was full. He just cannot see past the rim.
+
+# Tournament (internal pairwise, judge criteria in order:
+# 1 cat's-voice review of life choices, 2 sounds like a cat,
+# 3 comic timing, 4 originality, 5 economy)
+# Scores (voice/timing/originality/economy, 1-5):
+# V1 5/5/4/3 | V2 5/5/4/4 | V3 4/4/4/5 | V4 4/5/4/5 (thin, below zone)
+# A1 4/4/5/3 | A2 4/4/4/4 | B1 5/5/5/4 | B2 5/5/5/5
+# C1 4/4/4/3 | C2 5/5/5/5 | D1 5/5/4/4 | D2 5/5/4/5
+# Finals (top 6: V1 V2 B1 B2 C2 D2):
+# D2 beats B2 margin 1 (criterion 1: weightier life choice - sold car
+#   + startup vs a date; B2 fresher on originality, but not by much more)
+# D2 beats C2 margin 1 (criterion 1: review form + two pillars vs one;
+#   C2 reads more as a complaint than a review)
+# D2 beats V2 margin 2 (originality + economy: 121 vs 149 chars)
+# D2 beats V1 margin 2 (originality + economy: 121 vs 162 chars)
+# D2 beats B1 margin 1 (timing: "The bowl was full." pivot)
+# B2 beats C2 margin 1 (review form) | B2 beats V2 margin 1 (originality + economy)
+# C2 beats V2 margin 1 (economy + originality)
+# Champion: D2. Runner-up: B2.
+# Why D2 wins: strongest on criterion 1 (a weighty, irreversible life
+# choice - money + career), the most distinctively feline observation
+# in the pool (rim blindness is a real cat behaviour, judged through
+# the cat's own sensory world), and the sharpest timing device (the
+# one-sentence pivot "The bowl was full."). 121 chars, inside the
+# 115-155 zone; on an exact tie the smaller text wins.
+# Note: D2 shares only the bowl-rim IMAGE with the PDF's Formula D
+# example; wording, setup and punchline are all original (see AUDIT.md W2).
+# No candidate copies any PDF golden fallback verbatim.
